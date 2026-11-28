@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Kedarnath Drycleaners logo">
+  <rect width="96" height="96" rx="24" fill="#315b47"/>
+  <circle cx="48" cy="48" r="32" fill="#f7fbf8" opacity=".12"/>
+  <path d="M31 31l17 9 17-9 9 8-10 14-7-5v26H39V48l-7 5-10-14 9-8z" fill="#f7fbf8" stroke="#d7eddb" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 40v34M40 50h16" fill="none" stroke="#315b47" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 22c3-5 13-5 16 0" fill="none" stroke="#d7eddb" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="48" cy="21" r="3" fill="#d7eddb"/>
+</svg>

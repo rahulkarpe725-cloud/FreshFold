@@ -1,0 +1,105 @@
+@baseUrl = http://localhost:5260
+
+### Health
+GET {{baseUrl}}/health
+
+### Branches for order intake
+GET {{baseUrl}}/api/branches
+
+### Service catalog for order intake
+GET {{baseUrl}}/api/services
+
+### Service catalog for administration
+GET {{baseUrl}}/api/services?includeInactive=true
+
+### Add a service
+POST {{baseUrl}}/api/services
+Content-Type: application/json
+
+{
+  "name": "Blanket cleaning",
+  "marathiName": "ब्लँकेट स्वच्छता",
+  "pricePerItem": 180
+}
+
+### Customers for order intake
+GET {{baseUrl}}/api/customers?search=Aarav
+
+### List orders, with optional branchId, status, search, page, and pageSize
+GET {{baseUrl}}/api/orders?page=1&pageSize=20
+
+### Create an order for an existing customer (replace the customer ID with one returned by GET /api/customers)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "00000000-0000-0000-0000-000000001001",
+  "branchId": "shivajinagar",
+  "serviceLines": [
+    { "serviceId": "Dry cleaning", "items": 3 },
+    { "serviceId": "Wash & iron", "items": 2 }
+  ],
+  "paid": 200,
+  "paymentMethod": "UPI",
+  "fulfillmentMethod": "Store drop-off",
+  "neededBy": "2026-12-01T14:30:00+05:30"
+}
+
+### Add a new customer and order in one request
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Priya Patil",
+  "phone": "+91 98765 43210",
+  "branchId": "kothrud",
+  "serviceLines": [
+    { "serviceId": "Wash & iron", "items": 5 }
+  ],
+  "paid": 0,
+  "paymentMethod": "Cash",
+  "fulfillmentMethod": "Pickup & delivery",
+  "deliveryAddress": "Paud Road, Pune",
+  "neededBy": "2026-11-15T12:00:00+05:30"
+}
+
+### Edit an order and replace service lines
+PUT {{baseUrl}}/api/orders/{{orderId}}
+Content-Type: application/json
+
+{
+  "serviceLines": [
+    { "serviceId": "Iron only", "items": 3 },
+    { "serviceId": "Dry cleaning", "items": 1 }
+  ],
+  "neededBy": "2026-12-01T14:30:00+05:30",
+  "fulfillmentMethod": "Store drop-off",
+  "deliveryAddress": null
+}
+
+### Get a single order (replace the ID with the GUID returned by POST /api/orders)
+GET {{baseUrl}}/api/orders/{{orderId}}
+
+### Change order status
+PATCH {{baseUrl}}/api/orders/{{orderId}}/status
+Content-Type: application/json
+
+{
+  "status": "In progress"
+}
+
+### Record a partial or final payment
+POST {{baseUrl}}/api/orders/{{orderId}}/payments
+Content-Type: application/json
+
+{
+  "amount": 250,
+  "paymentMethod": "UPI",
+  "reference": "UPI-transaction-reference"
+}
+
+### Payment history
+GET {{baseUrl}}/api/orders/{{orderId}}/payments
+
+### Customer order and pending-garment summary
+GET {{baseUrl}}/api/customers/{{customerId}}
